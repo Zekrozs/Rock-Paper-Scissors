@@ -15,8 +15,16 @@ crreate a function playRound
    declare variable userChoice equal to getUserChoice
    declare variable machineChoice equal to getMachineChoice
    compare userChoice and machineChoice
+    if machineChoice is equal to scissors and userChoice is equal to papers machine wins
+     else user wins
+     else if machineChoice is equal to scissors and userChoice is equal to rock user wins
+     else machine wins
+     else if machineChoice is equal to rock and userChoice is equal to papers user wins
+     else machine wins
+     else if machineChoice is equal to userChoice tie
    increment the winner's score
-   display the winner 
+   display the round winner
+   display scores
   the loop will run two times if computer or user wins twice in a row
    
 
