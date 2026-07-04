@@ -1,7 +1,7 @@
 # Rock-Paper-Scissors
 make a rock paper scissors game
 Centralize the scores in a state object
- declare a variable userSocre in state that will track the user's score. initial value is 0
+ declare a variable userSocre in state that will track the user's score initial value is 0
  declare a variable machineSocre in state that will track the machine's score. initial value is 0
 
 declare a function getUserChoice that will return the user's input
