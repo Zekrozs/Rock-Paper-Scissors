@@ -34,7 +34,7 @@ crreate a function playRound arguments of userChoice and machineChoice
 
    
   create a function playGame that will play 5 rounds
-   creat a loop that will run 5 time
+   creat a loop that will run 5 times
    call inside the loop play round
 
 
