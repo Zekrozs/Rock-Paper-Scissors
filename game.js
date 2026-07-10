@@ -4,8 +4,13 @@ let state ={
     machineScore: 0,
 }
 
-function getUserChoice(){
-    return prompt("Choose rock, paper, or scissors:").toLowerCase();
+let DOM = {
+    humanSide: document.querySelector('.human-side'),
+    humanScore: document.querySelector('.human-score') 
+}
+
+function getUserChoice(choice){
+    return choice.id;
 }
 
 function getMachineChoice(){
@@ -18,14 +23,21 @@ function getMachineChoice(){
 function playRound(userSelection,machineSelection){
 
       if(userSelection === machineSelection){
-        console.log('its a tie')
+        let result = document.createElement("p")
+        result.textContent = 'its a tie!'
+        DOM.humanSide.appendChild(result)
+        DOM.humanScore.textContent = state.userScore
+        
       } 
 
-      else if(machineSelection === 'scissors' && userSelection === 'paper' || machineSelection === 'rock' && userSelection === 'scissors' || machineSelection === 'paper' && userSelection === 'rock'  ){
-        console.log(`you lose the round. ${machineSelection} beats ${userSelection}`)
-        state.machineScore++
-        console.log(` computer score: ${state.machineScore}`)
-        console.log(` your score: ${state.userScore}`)
+      else if(machineSelection === 'scissors' && userSelection === 'paper' ||
+        machineSelection === 'rock' && userSelection === 'scissors' || 
+        machineSelection === 'paper' && userSelection === 'rock'  ){
+            
+            console.log(`you lose the round. ${machineSelection} beats ${userSelection}`)
+            state.machineScore++
+            console.log(` computer score: ${state.machineScore}`)
+            console.log(` your score: ${state.userScore}`)
       }
       
       else{
@@ -62,4 +74,4 @@ function playRound(userSelection,machineSelection){
 
 let btn = document.querySelector('.btn')
 
-btn.addEventListener('click', e=> playGame())
+btn.addEventListener('click', e => playGame())
