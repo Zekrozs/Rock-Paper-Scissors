@@ -6,7 +6,9 @@ let state ={
 
 let DOM = {
     humanSide: document.querySelector('.human-side'),
-    humanScore: document.querySelector('.human-score') 
+    humanScore: document.querySelector('.human-score'), 
+
+    machineScore: document.querySelector('.machine-score')
 }
 
 function getUserChoice(choice){
@@ -27,51 +29,62 @@ function playRound(userSelection,machineSelection){
         result.textContent = 'its a tie!'
         DOM.humanSide.appendChild(result)
         DOM.humanScore.textContent = state.userScore
+        DOM.machineScore.textContent = state.machineScore
         
       } 
 
       else if(machineSelection === 'scissors' && userSelection === 'paper' ||
         machineSelection === 'rock' && userSelection === 'scissors' || 
         machineSelection === 'paper' && userSelection === 'rock'  ){
-            
-            console.log(`you lose the round. ${machineSelection} beats ${userSelection}`)
+
             state.machineScore++
-            console.log(` computer score: ${state.machineScore}`)
-            console.log(` your score: ${state.userScore}`)
+            let result = document.createElement("p")
+            result.textContent = `you lose the round ${machineSelection} beats ${userSelection}`
+            DOM.humanSide.appendChild(result)
+            DOM.humanScore.textContent = state.userScore
+            DOM.machineScore.textContent = state.machineScore
+
       }
       
       else{
-        console.log(`you win the round. ${userSelection} beats ${machineSelection}`)
-        state.userScore++
-        console.log(` computer score: ${state.machineScore}`)
-        console.log(` your score: ${state.userScore}`)
+            state.userScore++
+            let result = document.createElement("p")
+            result.textContent = `you win the round ${userSelection} beats ${machineSelection}`
+            DOM.humanSide.appendChild(result)
+            DOM.humanScore.textContent = state.userScore
+            DOM.machineScore.textContent = state.machineScore
+
       }
 
     
 }
 
 
- function playGame(){
-    let userChoice 
-    let machineChoice 
-    for(let i = 1; i < 6; i++){
-        userChoice = getUserChoice()
-        machineChoice = getMachineChoice()
-        console.log(`round ${i}`)
-        playRound(userChoice,machineChoice )
-    }
+//  function playGame(){
+//     let userChoice 
+//     let machineChoice 
+//     for(let i = 1; i < 6; i++){
+//         userChoice = getUserChoice()
+//         machineChoice = getMachineChoice()
+//         console.log(`round ${i}`)
+//         playRound(userChoice,machineChoice )
+//     }
 
-    if(state.userScore > state.machineScore){
-        console.log('you win')
-    }
-    else if (state.userScore < state.machineScore){
-        console.log('you lose')
-    }
-    else(console.log('tied!'))
- }
+//     if(state.userScore > state.machineScore){
+//         console.log('you win')
+//     }
+//     else if (state.userScore < state.machineScore){
+//         console.log('you lose')
+//     }
+//     else(console.log('tied!'))
+//  }
 
 
 
-let btn = document.querySelector('.btn')
+let wrapper= document.querySelector('.RPS-game')
 
-btn.addEventListener('click', e => playGame())
+wrapper.addEventListener('click', e => {
+    const target = e.target
+
+    const choice = target.closes(['data-choice'])
+})
