@@ -2,6 +2,7 @@
 let state ={
     userScore: 0,
     machineScore: 0,
+    round: 1
 }
 
 let DOM = {
@@ -22,14 +23,17 @@ function getMachineChoice(){
 
 
 
-function playRound(userSelection,machineSelection){
+function playRound(humanChoice){
+
+    const userSelection = getUserChoice(humanChoice)
+    const machineSelection = getMachineChoice()
 
       if(userSelection === machineSelection){
         let result = document.createElement("p")
-        result.textContent = 'its a tie!'
+        result.textContent = `Round ${state.round}: its a tie!`
         DOM.humanSide.appendChild(result)
-        DOM.humanScore.textContent = state.userScore
-        DOM.machineScore.textContent = state.machineScore
+        DOM.humanScore.textContent = ` your score: ${state.userScore}`
+        DOM.machineScore.textContent = `computer score:  ${state.machineScore}`
         
       } 
 
@@ -39,25 +43,28 @@ function playRound(userSelection,machineSelection){
 
             state.machineScore++
             let result = document.createElement("p")
-            result.textContent = `you lose the round ${machineSelection} beats ${userSelection}`
-            DOM.humanSide.appendChild(result)
-            DOM.humanScore.textContent = state.userScore
-            DOM.machineScore.textContent = state.machineScore
+            result.textContent = `Round ${round}: you lose the round ${machineSelection} beats ${userSelection}`
+            DOM.humanSide.appendChild(state.round)
+            DOM.humanScore.textContent = ` your score: ${state.userScore}`
+            DOM.machineScore.textContent = `computer score:  ${state.machineScore}`
 
       }
       
       else{
             state.userScore++
             let result = document.createElement("p")
-            result.textContent = `you win the round ${userSelection} beats ${machineSelection}`
+            result.textContent = `Round ${state.round}: you win the round ${userSelection} beats ${machineSelection}`
             DOM.humanSide.appendChild(result)
-            DOM.humanScore.textContent = state.userScore
-            DOM.machineScore.textContent = state.machineScore
+        DOM.humanScore.textContent = ` your score: ${state.userScore}`
+        DOM.machineScore.textContent = `computer score:  ${state.machineScore}`
 
       }
-
+      
+    state.round++
     
 }
+
+
 
 
 //  function playGame(){
@@ -86,5 +93,10 @@ let wrapper= document.querySelector('.RPS-game')
 wrapper.addEventListener('click', e => {
     const target = e.target
 
-    const choice = target.closes(['data-choice'])
+    const humanChoice = target.closest('[data-choice]')
+
+    if(humanChoice){
+
+        playRound(humanChoice)
+    }
 })
