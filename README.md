@@ -37,5 +37,17 @@ crreate a function playRound arguments of userChoice and machineChoice
    creat a loop that will run 5 times
    call inside the loop play round
 
+   create three button in HTML for user choices
+
+   create a box to display human choice
+
+   creat a box to display machine choice
+
+   create a box that will display human score
+
+   create a box that will display machine score
+
+
+
 
 
