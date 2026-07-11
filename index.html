@@ -7,18 +7,18 @@
     <script src="game.js" defer></script>
 </head>
 <body>
-    <article class="RPS-game flex"></article>
+    <article class="RPS-game flex" >
         <section class="human-side">
             <p>pick an option</p>
-            <button id="rock" data-choice="rock">rock</button>
-            <button id="paper" data-choice="paper" >paper</button>
-            <button id="scissors" data-choice="scissors" >scissors</button>
-            <div class="human-score"></div>
+            <button class="btn" id="rock" data-choice="rock" type="button">rock</button>
+            <button class="btn" id="paper" data-choice="paper" type="button">paper</button>
+            <button class="btn" id="scissors" data-choice="scissors" type="button">scissors</button>
+            <div class="scores" style="border-bottom: 1px solid grey">
+                <div class="human-score"></div>
+                <p class="machine-score"></p>
+            </div>
         </section>
 
-    <section class="machine-side">
-    <p class="machine-score"></p>
-    </section>
 
 </body>
 </html>
