@@ -21,7 +21,7 @@ let outcomes = {
 }
 
 function getUserChoice(choice){
-    return choice.id;
+    return choice.dataset.choice;
 }
 
 function getMachineChoice(){
@@ -46,6 +46,7 @@ function playRound(humanChoice){
       else if(state.machineSelection === 'scissors' && state.userSelection === 'paper' ||
         state.machineSelection === 'rock' && state.userSelection === 'scissors' || 
         state.machineSelection === 'paper' && state.userSelection === 'rock'  ){
+
            state.machineScore++
            return outcomes.humanLose
 
@@ -63,52 +64,79 @@ function playRound(humanChoice){
 
 function displayInfo(roundWinner){
 
-    if(roundWinner === outcomes.humanWin){
-        let result = document.createElement("p")
-        result.textContent = `Round ${state.round}: you win the round ${state.userSelection} beats ${state.machineSelection}`
-        DOM.humanSide.appendChild(result)
-        DOM.humanScore.textContent = ` your score: ${state.userScore}`
-        DOM.machineScore.textContent = `computer score:  ${state.machineScore}`
-    }
-    else if(roundWinner === outcomes.humanLose){
+    let result = document.createElement("p")
+    result.classList.add('results')
 
-        let result = document.createElement("p")
+    if(roundWinner === outcomes.humanWin){
+        result.textContent = `Round ${state.round}: you win the round ${state.userSelection} beats ${state.machineSelection}`
+    }
+
+    else if(roundWinner === outcomes.humanLose){
         result.textContent = `Round ${state.round}: you lose the round ${state.machineSelection} beats ${state.userSelection}`
-        DOM.humanSide.appendChild(result)
-        DOM.humanScore.textContent = ` your score: ${state.userScore}`
-        DOM.machineScore.textContent = `computer score:  ${state.machineScore}`
     }
+
     else if(roundWinner === outcomes.tie){
-        let result = document.createElement("p")
         result.textContent = `Round ${state.round}: its a tie!`
-        DOM.humanSide.appendChild(result)
-        DOM.humanScore.textContent = ` your score: ${state.userScore}`
-        DOM.machineScore.textContent = `computer score:  ${state.machineScore}`
     }
-        state.round++
+
+        DOM.humanSide.appendChild(result)
 }
 
 
-//  function playGame(){
-//     let userChoice 
-//     let machineChoice 
-//     for(let i = 1; i < 6; i++){
-//         userChoice = getUserChoice()
-//         machineChoice = getMachineChoice()
-//         console.log(`round ${i}`)
-//         playRound(userChoice,machineChoice )
-//     }
+function displayScores(){
+    DOM.humanScore.textContent = ` your score: ${state.userScore}`
+    DOM.machineScore.textContent = `computer score:  ${state.machineScore}`
+}
 
-//     if(state.userScore > state.machineScore){
-//         console.log('you win')
-//     }
-//     else if (state.userScore < state.machineScore){
-//         console.log('you lose')
-//     }
-//     else(console.log('tied!'))
-//  }
+function progressRound(){
+   state.round++
+}
+
+function endGame(){
+    const buttons = document.querySelectorAll('.btn')
+    const restartBtn = document.createElement('button')
+    restartBtn.textContent = 'play again'
+    restartBtn.dataset.restart = 'restart'
+    if(state.round === 5){
+        buttons.forEach(button => button.style.pointerEvents = 'none')
+        wrapper.appendChild(restartBtn)
+        return true
+    }
 
 
+}
+
+function resetState(){
+    state.userScore = 0
+    state.machineScore = 0
+    state.round = 1
+}
+
+function resetUi(button){
+    const resultsNode = document.querySelectorAll('.results')
+    resultsNode.forEach(result => result.remove())
+    const buttons = document.querySelectorAll('.btn')
+    DOM.humanScore.textContent = ` your score: ${state.userScore}`
+    DOM.machineScore.textContent = `computer score:  ${state.machineScore}`
+    button.remove()
+
+    buttons.forEach(button => button.style.removeProperty('pointer-events'))
+
+}
+
+function declareWinner(){
+
+
+    if(state.machineScore > state.userScore){
+        alert('you lost the game')
+    }
+    else if(state.machineScore <  state.userScore){
+        alert('you won the game')
+    }
+    else{
+        alert('you tied!')
+    }
+}
 
 let wrapper= document.querySelector('.RPS-game')
 
@@ -119,8 +147,21 @@ wrapper.addEventListener('click', e => {
 
     if(humanChoice){
         const roundresult = playRound(humanChoice)
+        const gameOver = endGame()
+
+        displayScores()
         displayInfo(roundresult)
+        progressRound()
 
+            if(gameOver){
+                declareWinner()
+        }
+    }
 
+    const restartButton = target.closest('[data-restart]')
+
+    if(restartButton){
+        resetState()
+        resetUi(restartButton)
     }
 })
